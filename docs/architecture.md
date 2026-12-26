@@ -1,0 +1,9 @@
+# A minimal causal block
+
+The tokenizer lowercases and splits words and punctuation. A seeded line shuffle assigns 80% of lines to training, rounding down. Only training rows supply vocabulary. Every line starts with five padding positions and ends with a learned end token. Each example consists of a five-token prefix and its immediate next token. Unknown items use a dedicated class.
+
+For embedding width 16, add token E and positional P embeddings to get X. Only the final query Qx is needed, because the loss is evaluated at the last position. Keys and values come from all five visible positions. Attention is softmax of the key-query dot products divided by four. The weighted value sum is added to the last input. A tanh feed-forward projection with a second residual precedes the output projection O. There are no biases, layer normalization or extra heads. All weights, including padding embeddings, are learned.
+
+The backward pass in [transformer.js](../src/transformer.js) accumulates derivatives through residuals, projections, the attention softmax and repeated token indices. Tests perturb a sample of coordinates in every tensor. Adam uses batches of 12 sampled with replacement, gradient components clipped to ±1 and a deterministic order. Training uses a Web Worker. Every ten updates, the plot samples the first 128 training examples and measures all validation tokens. The lowest validation loss selects the checkpoint. Perplexity is exp(mean negative log likelihood). Generation suppresses padding and unknown classes, stops at end-of-line and produces at most sixteen new tokens.
+
+The JSON export restores inference rather than optimizer state. Metrics in imported files are supplied by the file author. User text remains local. No backend, network inference or API credentials are required.

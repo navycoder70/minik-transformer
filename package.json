@@ -1,0 +1,21 @@
+{
+  "name": "minik-transformer",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test tests/core.test.js",
+    "build": "vite build",
+    "dev": "vite",
+    "browser": "playwright test",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "Mehmet Özlü",
+  "license": "MIT",
+  "description": "",
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.56.1",
+    "prettier": "^3.10.3",
+    "vite": "^6.4.6"
+  }
+}

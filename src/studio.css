@@ -1,0 +1,136 @@
+#plot {
+  min-height: 110px;
+}
+#plot svg {
+  width: 100%;
+  display: block;
+}
+#plot text {
+  font: 12px monospace;
+  fill: #c2d6ce;
+}
+.legend span {
+  color: #96e9bf;
+  font-size: 13px;
+}
+.legend span + span {
+  color: #ffac68;
+}
+.legend small {
+  margin-left: auto;
+}
+#text {
+  font-family: Consolas, monospace;
+  line-height: 1.72;
+  font-size: 14px;
+  margin-top: 7px;
+  max-height: 340px;
+}
+.prop {
+  padding: 7px 0;
+  font-size: 14px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+}
+.prop b {
+  color: var(--ink);
+}
+#sample {
+  min-height: 30px;
+  padding: 5px 10px;
+}
+.controls {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 20px;
+}
+.controls b {
+  float: right;
+}
+#output {
+  padding: 13px;
+  background: var(--tint);
+  border-radius: 12px;
+  border-left: 4px solid var(--accent);
+  font-size: 19px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  font-family: Georgia, serif;
+}
+.explore > div {
+  display: grid;
+  gap: 3px;
+  align-content: start;
+  min-width: 0;
+}
+.explore small {
+  margin-bottom: 7px;
+}
+#choices button,
+#attention > div {
+  display: grid;
+  grid-template-columns: minmax(55px, 1fr) 1.3fr 46px;
+  gap: 8px;
+  align-items: center;
+  text-align: left;
+  border: 0;
+  font-size: 13px;
+  padding: 7px;
+  width: 100%;
+  min-height: 33px;
+}
+#choices span,
+#attention span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#choices b,
+#attention b {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.explore i {
+  background: #e8ede9;
+  display: block;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.explore em {
+  display: block;
+  background: var(--accent);
+  height: 8px;
+  border-radius: 8px;
+  transition: width 0.2s;
+}
+#attention em {
+  background: var(--cool);
+}
+#dirty {
+  min-height: 32px;
+}
+.hero .actions {
+  gap: 7px;
+}
+@media (max-width: 1000px) {
+  .explore {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 500px) {
+  .controls {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .legend {
+    gap: 6px;
+  }
+  .legend span,
+  .legend small {
+    font-size: 11px;
+  }
+  #plot {
+    min-height: 70px;
+  }
+}
